@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cal</title>
+</head>
+<body>
+    <center>
+        <br>
+        <p style="
+            width: 200px;
+            height: 30px;
+            background-color: beige;
+            margin: 0px;
+            border: solid 0.5px gray;
+            border-bottom: 0cap;
+
+        " id="input"></p>
+        <h2 style="
+            width: 200px ;
+            height: 40px;
+            background-color:gainsboro;
+            border: solid 0.5px gray;
+            border-top: 0cap;
+            margin: 0px;
+        " id="result"></h2>
+        <br>
+        <button onclick="insert('1')">1</button>
+        <button onclick="insert('2')">2</button>
+        <button onclick="insert('3')">3</button>
+        <button onclick="insert('+')">+</button>
+        <button onclick="calculate()">=</button>
+        <button onclick="clear()">Del</button>
+    </center>
+    <script>
+        let result = document.getElementById('result');
+        let input = document.getElementById('input');
+        function insert(value){
+            if (result.textContent === "0") {
+                if(value === "-" || value==='+' || value ==='=' ){return}
+                else{
+                    result.textContent = value;
+
+                }
+            } else {
+                 if ( value === "-" || value=== '+'|| value ==="=") {
+                        input.textContent+= result.textContent + value;
+                        result.textContent= ""
+                }else{
+                    result.textContent+= value;
+                }
+            }
+        };
+         function calculate() {
+      let expression = input.textContent + " " + result.textContent;
+      try {
+        result.textContent = eval(expression);
+        input.textContent = "";
+      } catch (e) {
+        result.textContent = "Error";
+      }
+    }
+    function clear(){
+        result.textContent = "";
+    }
+
+    </script>
+</body>
+</html>

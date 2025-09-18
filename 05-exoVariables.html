@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        body{
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            background-color: rgb(23, 139, 192);}
+        .card{
+            margin: 30px;
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            align-items: center;
+            padding: 5px;
+            gap: 10px;
+            width: 300px;
+            height: 400px;
+            border: 1px hidden gray;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(128, 128, 128, 2);
+            background-color: rgb(255, 255, 255);
+        }
+        .result{
+            margin-top: 10px;
+            background-color: white;
+            border: solid gray 1px;
+            border-radius: 3px;
+            box-shadow: 0 4px 8px rgba(128, 128, 128, 0.4);
+            width: 200px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            padding:0px 5px; 
+            overflow: auto;
+        }
+        .data{
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: row;
+            flex-wrap: wrap;
+            
+        }
+        .btn{
+            text-align: center;
+
+            width: 60px;
+            height: 50px;
+            font-size: 20px;
+            align-items: center; 
+            border: 1px solid gray; 
+         
+        }
+        #operator{
+            background-color: rgb(226, 116, 37);
+            font-weight: bold;
+        }
+        #settings{
+            background-color: rgb(205, 33, 17);
+            font-weight: bold;
+            color: rgb(255, 255, 255);
+            border: none;
+        }
+        #settings:hover{
+            transition-duration: 90ms;
+            background-color:rgb(255, 255, 255);
+            font-weight: bold;
+            color: rgb(205, 33, 17);
+            border: 1px solid  rgb(205, 33, 17);
+        }   
+        #equal{
+            margin-top: 5px;
+            width: 90px;
+            text-align: center;
+
+        }
+        #equal:hover{
+            transition: all 10ms ease ease-in-out; 
+            transform: scale(1.2);
+            border-radius: 8px;
+            width: 150px;
+}
+        }
+
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="result" name="result" id="result">0</div>
+        <div class="data">
+            <button class="btn" id="number"  onclick="insert('1')" >1</button>
+            <button class="btn" id="number" onclick="insert('2') " >2</button>
+            <button class="btn" id="number" onclick="insert('3')" >3</button>
+            <button class="btn" id="operator" onclick="insert('+')" >+</button>
+            <button class="btn" id="number" onclick="insert('4')" >4</button>
+            <button class="btn" id="number" onclick="insert('5')" >5</button>
+            <button class="btn" id="number" onclick="insert('6')" >6</button>
+            <button class="btn" id="operator" onclick="insert('-')" >ـــ</button>
+            <button class="btn" id="number" onclick="insert('7')" >7</button>
+            <button class="btn" id="number" onclick="insert('8')" >8</button>
+            <button class="btn" id="number" onclick="insert('9')" >9</button>
+            <button class="btn" id="operator" onclick="insert('*')">x</button>
+            <button class="btn" id="number" onclick="insert('0')" >0</button>
+            <button class="btn" id="settings" onclick="clearResult()" >C</button>
+            <button class="btn" id="settings" onclick="resetResult()" >Del</button>
+            <button class="btn" id="operator" onclick="insert('/')" >/</button>
+            <button class="btn" id="equal" onclick="insert('=')" >=</button>
+        </div>
+    </div>
+
+    <script>
+        let result= document.getElementById('result');
+        function insert(value){
+            if (result.textContent === "0") {
+                result.textContent = value;
+            } else {
+                result.textContent+= value;
+            }
+        };
+
+        function resetResult(){
+            result.textContent = 0;
+        }
+        function clearResult(){
+            result.textContent =result.textContent.slice(0,-1) || "0";
+        }
+
+        
+    </script>
+</body>
+</html>

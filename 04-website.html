@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Js tutorial</title>
+    <style>
+        .buy{
+            border: 1px black solid;
+            margin: 2px;
+            background-color: orange;
+        }
+        .add{
+             border: 1px black solid;
+            margin: 2px;
+            background-color: yellow;
+
+        }
+    </style>
+</head>
+<body>
+    <center>
+        <h1>Hello</h1>
+        <input type="text" id="name" title="Your name" placeholder="Type your name">
+        <button type="button" onclick="sayHi()">sayHi</button>
+        <p id="result"></p>
+        
+    </center>
+    <h3>Adults Plaun cotton T-shirt</h3>
+    <p>
+        <strong>Price:</strong>
+    </p>
+    <p>
+        <button class="add">Add to cart</button>
+        <button class="buy">Buy now</button>
+    </p>
+
+
+<script> 
+    function sayHi(){
+       const name = document.getElementById("name").value;
+       alert(`Hi ${name}`);
+       document.getElementById("result").innerHTML =`Hey <strong>${name}</strong>`;
+    }
+</script>
+</body>
+</html>
